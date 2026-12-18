@@ -24,13 +24,15 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 - **Optional fallback (only if explicitly needed later):** Up to 1–2 subagents (reviewer included) for isolated parallel work; never spawn just to plan or summarize.
 
 ## 4. Worktrees, Contracts & Handoffs
-- Worktrees: `main` (protected), `feature/frontend` (`lumi-ai-codex-ui`), `feature/backend-api` (`lumi-ai-ag-api`), `feature/backend-ai` (`lumi-ai-ag-ai`), `integration` (`lumi-ai-integration`).
+- Worktrees: `main` (protected), `feature/frontend` (`lumi-ai-codex-ui`), `feature/backend` (`lumi-ai-ag-backend`), `integration` (`lumi-ai-integration`).
 - Single API source of truth: `docs/api-contract.yaml` (propose changes via handoffs; no concurrent edits to shared docs).
 - Write handoffs in `docs/handoffs/{frontend,backend}/<TASK-ID>.md` with exact commands and observed test results. Never claim tests passed unless run.
 
 ## 5. Milestones
-- **Milestone 0 (Dry Run):** 1 React form -> 1 mocked FastAPI endpoint (no Auth, Firestore, or Telegram). Validate worktrees, tests, and handoffs with 0 subagents.
-- **Milestone 1 (First Ticket):** Firebase Auth, Firestore Security Rules, verified FastAPI expense endpoints, and Telegram webhook with secure linking.
+- **Milestone 0 (Dry Run):** 1 React form -> 1 mocked FastAPI endpoint (no Auth, Firestore, or Telegram). Wire locally via `VITE_API_BASE_URL` (`http://localhost:8000`) and FastAPI CORS (`http://localhost:5173`). Validate worktrees, tests, and handoffs with 0 subagents.
+- **Milestone 0.5 (Vercel Smoke Test):** Deploy `frontend/` and `backend/` as two separate Vercel Hobby projects with minimal `firebase-admin` + `google-genai` imports to verify bundle size and cold starts.
+- **Milestone 1 (Finance Tracker MVP):** Firebase Auth, Firestore Security Rules, verified FastAPI expense/finance endpoints, frontend finance tracker UI, and Telegram webhook with secure linking.
+- **Milestone 2 (Daily Reminders):** Cloudflare Workers Free daily start-of-day cron, `collectionGroup("reminders")` index, atomic claim/lease endpoint, and Telegram delivery.
 
 ## 6. Startup Prompts
 ### Antigravity
