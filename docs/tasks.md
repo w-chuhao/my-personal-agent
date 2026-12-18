@@ -2,7 +2,7 @@
 
 ## Milestone 0: Dry Run
 - [ ] Scaffold `backend/` (FastAPI) with one mocked endpoint (no Auth, Firestore, or Telegram).
-- [ ] Scaffold `frontend/` (React + TypeScript + Vite) with one form calling the mocked endpoint.
+- [ ] **M0-FRONTEND:** Scaffold `frontend/` (React + TypeScript + Vite) with a message form calling the mocked endpoint. Show loading, the returned reply on success, and an error with a retry option on failure; test successful and failed submissions.
 - [ ] Add initial `pytest` and `Vitest` smoke tests and write handoffs in `docs/handoffs/`.
 
 ## Milestone 0.5: Vercel Deploy Smoke Test

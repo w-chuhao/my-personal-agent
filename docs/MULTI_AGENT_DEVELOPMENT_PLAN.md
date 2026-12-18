@@ -20,14 +20,14 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 
 ## 3. Lean Team Structure (No Subagents Needed for V1)
 - **Project Owner (human):** Final authority over merges/pushes; default Integration Coordinator; single writer for `context.md`, `tasks.md`, and `decisions.md` after approved milestones.
-- **Antigravity (`backend/`, `firebase/`, `cloudflare/`):** **1 Planner/Orchestrator** (`Gemini 4 Neon Medium`) + **1 Executor** (`Gemini 4 Hydrogen Medium`), **0 subagents** by default. Runs targeted `pytest` with mocked Gemini calls.
-- **Codex (`frontend/`):** **1 Primary Session** (`GPT-6.1 Sol` coordinator/executor), **0 subagents** by default. Runs targeted `Vitest` tests.
+- **Antigravity (`backend/`, `firebase/`, `cloudflare/`):** **1 Planner/Orchestrator** + **1 Executor** (models chosen manually in chat), **0 subagents** by default. Runs targeted `pytest` with mocked Gemini calls.
+- **Codex (`frontend/`):** **1 Primary Session** (coordinator/executor), **0 subagents** by default. Runs targeted `Vitest` tests.
 - **Optional fallback (only if explicitly needed later):** Up to 1–2 subagents (reviewer included) for isolated parallel work; never spawn just to plan or summarize.
 
 ## 4. Worktrees, Contracts & Handoffs
 - Worktrees: `main` (protected), `feature/frontend` (`lumi-ai-codex-ui`), `feature/backend` (`lumi-ai-ag-backend`), `integration` (`lumi-ai-integration`).
 - Single API source of truth: `docs/api-contract.yaml` (propose changes via handoffs; no concurrent edits to shared docs).
-- Write handoffs in `docs/handoffs/{frontend,backend}/<TASK-ID>.md` with exact commands and observed test results. Never claim tests passed unless run.
+- Write handoffs in `docs/handoffs/{frontend,backend}/<TASK-ID>.md` using `docs/handoffs/TEMPLATE.md`, with exact commands and observed test results. Never claim tests passed unless run.
 
 ## 5. Milestones
 - **Milestone 0 (Dry Run):** 1 React form -> 1 mocked FastAPI endpoint (no Auth, Firestore, or Telegram). Wire locally via `VITE_API_BASE_URL` (`http://localhost:8000`) and FastAPI CORS (`http://localhost:5173`). Validate worktrees, tests, and handoffs with 0 subagents.
@@ -40,14 +40,14 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 ```text
 Own backend/, firebase/, cloudflare/. Read CONSTRAINTS.md, docs/LUMI_SPEC.md, and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md
 at startup; read context.md, tasks.md, and api-contract.yaml for daily work. Use 1 planner
-(Gemini 4 Neon Medium) + 1 executor (Gemini 4 Hydrogen Medium) with 0 subagents. Respect $0
++ 1 executor with 0 subagents (model chosen manually in chat). Respect $0
 Spark-only rules, run targeted pytest with mocked Gemini calls, commit locally, and write a handoff.
 ```
 
 ### Codex
 ```text
 Own frontend/. Read CONSTRAINTS.md, docs/LUMI_SPEC.md, and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md at startup; read
-context.md, tasks.md, and api-contract.yaml for daily work. Run as 1 primary session (GPT-6.1 Sol)
+context.md, tasks.md, and api-contract.yaml for daily work. Run as 1 primary session
 with 0 subagents. Respect $0 Spark-only rules, propose contract changes via handoffs, run targeted
 Vitest tests, commit locally, and write a handoff.
 ```

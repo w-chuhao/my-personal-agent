@@ -24,8 +24,8 @@ Scope: `frontend/` (React/TS/Vite), `backend/` (Python/FastAPI), `firebase/`, `c
 | **Python Types** | 0 type errors | `mypy .` | every edit / task end | ≤ 5s |
 | **Python Lint** | 0 lint errors | `ruff check .` | every edit / task end | ≤ 5s |
 | **Secrets** | 0 findings | `gitleaks dir . --redact --no-banner` | task end / pre-commit | ≤ 5s |
-| **Frontend Coverage** | Changed lines ≥ 80% | `vitest run --coverage` | task end | ≤ 90s |
-| **Backend Coverage** | Changed lines ≥ 80% | `pytest --cov` | task end | ≤ 90s |
+| **Frontend Behavior** | Test meaningful changed behavior, including relevant success and failure cases | `vitest run` | task end | ≤ 90s |
+| **Backend Behavior** | Test meaningful changed behavior, including relevant success and failure cases | `pytest` | task end | ≤ 90s |
 | **JS Dependencies** | 0 high/critical vulns | `npm audit --audit-level=high` | milestone merge | — |
 | **Python Dependencies** | 0 high/critical vulns | `pip-audit` | milestone merge | — |
 

@@ -4,6 +4,36 @@ info:
   version: 0.1.0
   description: Single API source of truth for Lumi frontend and backend.
 paths:
+  /api/dry-run/message:
+    post:
+      summary: Echo a message through the mocked dry-run endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                  minLength: 1
+                  maxLength: 500
+      responses:
+        "200":
+          description: Acknowledgment containing the submitted message
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reply]
+                properties:
+                  reply:
+                    type: string
+                    description: The prefix "Received: " followed by the submitted message.
+                    example: "Received: Hello"
+        "422":
+          description: Invalid request, including an empty or overly long message
   /api/health:
     get:
       summary: Health check
