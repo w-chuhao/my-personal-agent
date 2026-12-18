@@ -5,10 +5,11 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 ## 1. Authority & Reading Order
 1. System/platform instructions & security controls
 2. Explicit directions from the Project Owner
-3. `docs/LUMI_SPEC.md` (V1 stack, Spark-only $0 runtime, security rules, scope)
-4. `docs/api-contract.yaml` & `docs/decisions.md`
-5. `docs/MULTI_AGENT_DEVELOPMENT_PLAN.md` (collaboration & handoff rules)
-6. `docs/handoffs/`
+3. `CONSTRAINTS.md` (quality bar, design/simplicity rules, enforced checks—do not weaken to make a change pass)
+4. `docs/LUMI_SPEC.md` (V1 stack, Spark-only $0 runtime, security rules, scope)
+5. `docs/api-contract.yaml` & `docs/decisions.md`
+6. `docs/MULTI_AGENT_DEVELOPMENT_PLAN.md` (collaboration & handoff rules)
+7. `docs/handoffs/`
 
 - **Startup / new substantial feature:** Read `docs/LUMI_SPEC.md` and this file.
 - **Day-to-day work:** Read only relevant companion files (`context.md`, `architecture.md`, `tasks.md`, `api-contract.yaml`).
@@ -37,7 +38,7 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 ## 6. Startup Prompts
 ### Antigravity
 ```text
-Own backend/, firebase/, cloudflare/. Read docs/LUMI_SPEC.md and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md
+Own backend/, firebase/, cloudflare/. Read CONSTRAINTS.md, docs/LUMI_SPEC.md, and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md
 at startup; read context.md, tasks.md, and api-contract.yaml for daily work. Use 1 planner
 (Gemini 4 Neon Medium) + 1 executor (Gemini 4 Hydrogen Medium) with 0 subagents. Respect $0
 Spark-only rules, run targeted pytest with mocked Gemini calls, commit locally, and write a handoff.
@@ -45,7 +46,7 @@ Spark-only rules, run targeted pytest with mocked Gemini calls, commit locally, 
 
 ### Codex
 ```text
-Own frontend/. Read docs/LUMI_SPEC.md and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md at startup; read
+Own frontend/. Read CONSTRAINTS.md, docs/LUMI_SPEC.md, and docs/MULTI_AGENT_DEVELOPMENT_PLAN.md at startup; read
 context.md, tasks.md, and api-contract.yaml for daily work. Run as 1 primary session (GPT-6.1 Sol)
 with 0 subagents. Respect $0 Spark-only rules, propose contract changes via handoffs, run targeted
 Vitest tests, commit locally, and write a handoff.
