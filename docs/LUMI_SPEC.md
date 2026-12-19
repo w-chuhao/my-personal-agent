@@ -27,7 +27,7 @@ Build **Lumi**, a personal AI assistant accessible through a **React web applica
 - Firestore per-user subcollections under `users/{uid}`: `profile`, `transactions`, `budgets`, `financial_goals`, `tasks`, `reminders`, `conversations/{conversationId}/messages`, `memories`, `integrations/telegram`.
 - Store money in **integer cents**, display `S$` when currency is SGD, store timestamps in UTC, and format in configured timezone (default `Asia/Singapore`).
 - Derive `uid` from verified Firebase ID tokens or linked Telegram mappings; never trust client/chat UIDs.
-- Validate Telegram webhook secret headers, deduplicate inbound updates by `update_id` for idempotency, rate-limit inbound traffic, minimize/strip PII (real names, emails, bank/account numbers) before sending prompts to free-tier Gemini, and treat external/receipt text as untrusted input.
+- Validate Telegram webhook secret headers, deduplicate inbound updates by `update_id` for idempotency, rate-limit inbound traffic, minimize/strip PII (real names, emails, bank/account numbers) before sending prompts to free-tier Gemini, and treat external text as untrusted input.
 
 ## 4. Reminders & Architecture Flow
 - Flow: `React Web` -> `FastAPI (Vercel)` -> `Firestore (Spark)` / `Gemini API`; `Telegram Bot API` -> `FastAPI webhook`; `Cloudflare Cron` (once daily at start of day, e.g., `0 0 * * *` UTC / 08:00 `Asia/Singapore`) -> authenticated FastAPI reminder endpoint -> `collectionGroup("reminders")` query (indexed in `firebase/`) + atomic claim/lease -> Telegram delivery with bounded retries.
@@ -43,5 +43,5 @@ Build **Lumi**, a personal AI assistant accessible through a **React web applica
 3. **Milestone 0.5 (Vercel Deploy Smoke Test):** Deploy a minimal FastAPI endpoint importing `firebase-admin` + `google-genai` to Vercel Hobby to verify bundle size and cold-start latency before Milestone 1.
 4. **Milestone 1 (Finance Tracker MVP):** Firebase Auth, Firestore Security Rules, verified FastAPI expense/finance endpoints, frontend finance tracker UI, and Telegram webhook with secure linking.
 5. **Milestone 2 (Daily Reminders):** Cloudflare Workers Free daily start-of-day cron, `collectionGroup("reminders")` index, atomic claim/lease endpoint, and Telegram delivery.
-6. **Milestone 3+ (Post-MVP):** Optional features (receipt extraction, Google Calendar OAuth, embeddings, LangGraph).
+6. **Milestone 3+ (Post-MVP):** Optional features (Google Calendar OAuth, embeddings, LangGraph).
 7. **Quality gates:** Add `pytest` / `Vitest` tests for finance math, auth checks, scheduling constraints, and reminder transitions; verify provider quotas/limits before deployment.

@@ -18,7 +18,7 @@ A quick reference for how you (the Project Owner) run the lean multi-agent workf
 Run the **Define** skills *before* coding so requirements and quality rules are locked into files:
 - **`constraint-driven-development`** *(run once upfront)*: Sets your quality bar (`CONSTRAINTS.md` — test rules, no `@ts-ignore` / skipped tests, $0 Spark limits).
 - **`interview-me`** *(run once per major milestone)*: Nails down ambiguous product details (e.g., Milestone 1 Finance Tracker categories, confirmation UX, budget reset rules) one question at a time, then updates `docs/LUMI_SPEC.md` and `docs/api-contract.yaml`.
-- **`idea-refine`** *(when an idea is fuzzy)*: Explores options before committing (e.g., Milestone 3+ receipt extraction).
+- **`idea-refine`** *(when an idea is fuzzy)*: Explores options before committing (e.g., Milestone 3+ Google Calendar sync).
 - **`spec-driven-development`** *(for major new modules)*: Writes a focused feature spec before coding (e.g., Milestone 2 Daily Reminders).
 
 ### Phase 2: Autonomous Execution (Per Ticket)
