@@ -3,11 +3,11 @@
 > **Harness Rule:** One fresh-context agent session = **one** `<TASK-ID>`. Do not mark a task `[x]` until its **Done when** checks pass and a handoff is written in `docs/handoffs/{backend,frontend}/<TASK-ID>.md`.
 
 ## Milestone 0: Dry Run
-- [ ] **M0-BACKEND** *(Antigravity)* — Scaffold `backend/` (FastAPI) with `/api/health` and mocked `POST /api/dry-run/message` per `docs/api-contract.yaml` (CORS enabled for `http://localhost:5173`, no Auth/Firestore/Telegram).
+- [x] **M0-BACKEND** *(Antigravity)* — Scaffold `backend/` (FastAPI) with `/api/health` and mocked `POST /api/dry-run/message` per `docs/api-contract.yaml` (CORS enabled for `http://localhost:5173`, no Auth/Firestore/Telegram).
   - *Done when:* `pytest` passes for 200 and 422 cases; handoff written.
-- [ ] **M0-FRONTEND** *(Codex)* — Scaffold `frontend/` (React + TypeScript + Vite) with a message form calling `POST /api/dry-run/message`. Show loading, returned reply on success, and error + retry on failure.
+- [x] **M0-FRONTEND** *(Codex)* — Scaffold `frontend/` (React + TypeScript + Vite) with a message form calling `POST /api/dry-run/message`. Show loading, returned reply on success, and error + retry on failure.
   - *Done when:* `Vitest` passes for successful and failed submissions; handoff written.
-- [ ] **M0-SMOKE** *(Owner)* — Wire `frontend/` (`VITE_API_BASE_URL=http://localhost:8000`) to `backend/` locally and merge `feature/backend` + `feature/frontend` into `integration` -> `main`.
+- [x] **M0-SMOKE** *(Owner)* — Wire `frontend/` (`VITE_API_BASE_URL=http://localhost:8000`) to `backend/` locally and merge `feature/backend` + `feature/frontend` into `integration` -> `main`.
   - *Done when:* End-to-end form submission works locally and both handoffs are reviewed.
 
 ## Milestone 0.5: Vercel Deploy Smoke Test

@@ -24,8 +24,9 @@ Status: Updated (Lean 0-Subagent Default) | Target Audience: Codex & Antigravity
 - **Codex (`frontend/`):** **1 Primary Session** (coordinator/executor), **0 subagents** by default. Runs targeted `Vitest` tests.
 - **Optional fallback (only if explicitly needed later):** Up to 1–2 subagents (reviewer included) for isolated parallel work; never spawn just to plan or summarize.
 
-## 4. Worktrees, Contracts & Handoffs
-- Worktrees: `main` (protected), `feature/frontend` (`lumi-ai-codex-ui`), `feature/backend` (`lumi-ai-ag-backend`), `integration` (`lumi-ai-integration`).
+## 4. Branches, Contracts & Handoffs
+- **Single-folder sequential default:** Work in `D:\my-personal-agent` on a working branch (e.g., `dev` or sequential `feature/backend` -> `feature/frontend` -> `main`). Only spin up temporary `git worktree` folders if you explicitly want two agents editing simultaneously.
+- **Directory ownership (prevents double changes):** Antigravity owns `backend/`, `firebase/`, `cloudflare/`; Codex owns `frontend/`. Neither edits the other's directories.
 - Single API source of truth: `docs/api-contract.yaml` (propose changes via handoffs; no concurrent edits to shared docs).
 - Write handoffs in `docs/handoffs/{frontend,backend}/<TASK-ID>.md` using `docs/handoffs/TEMPLATE.md`, with exact commands and observed test results. Never claim tests passed unless run.
 

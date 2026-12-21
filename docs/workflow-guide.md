@@ -5,7 +5,7 @@ A quick reference for how you (the Project Owner) run the lean multi-agent workf
 ---
 
 ## 1. Roles at a Glance
-- **You (Project Owner / Integration Coordinator):** Approve `docs/api-contract.yaml` changes, hand tickets to Antigravity and Codex, review handoffs, merge `feature/backend` and `feature/frontend` into `integration` / `main`, and update `docs/tasks.md`, `docs/context.md`, and `docs/decisions.md`.
+- **You (Project Owner / Integration Coordinator):** Approve `docs/api-contract.yaml` changes, hand tickets to Antigravity and Codex sequentially in `D:\my-personal-agent` (or via temporary worktrees if parallel), review handoffs, merge working branches into `main`, and update `docs/tasks.md`, `docs/context.md`, and `docs/decisions.md`.
 - **Antigravity (`backend/`, `firebase/`, `cloudflare/`):** 1 Planner + 1 Executor (0 subagents). Runs `pytest` (mocking Gemini/Firestore) and writes `docs/handoffs/backend/<TASK-ID>.md`.
 - **Codex (`frontend/`):** 1 Primary Session (0 subagents). Runs `Vitest` and writes `docs/handoffs/frontend/<TASK-ID>.md`.
 - **Installed `agent-skills`:** Replace the need for a separate AI "coordinator" agent—they give Antigravity and Codex built-in discipline for planning, TDD, UI, and review.
@@ -26,14 +26,14 @@ Once `docs/LUMI_SPEC.md`, `CONSTRAINTS.md`, and `docs/api-contract.yaml` are com
 
 ---
 
-## 3. Typical Feature / Function-Change Workflow
+## 3. Typical Feature / Function-Change Workflow (Sequential Single-Folder Default)
 Example: Adding a new feature (e.g., `POST /api/expenses`):
 
 1. **Contract first:** Update `docs/api-contract.yaml` with the request/response schema (or have Antigravity propose the OpenAPI diff in a handoff for your approval).
-2. **Backend (Antigravity on `feature/backend`):** Implement endpoint + business logic + `pytest` tests, commit locally, and write `docs/handoffs/backend/<TASK-ID>.md`.
-3. **Frontend (Codex on `feature/frontend`):** Implement UI + API client against `docs/api-contract.yaml` + `Vitest` tests, commit locally, and write `docs/handoffs/frontend/<TASK-ID>.md`.
-   *(Frontend and backend can run in parallel once the contract is set.)*
-4. **Integrate & Close (You):** Merge `feature/backend` and `feature/frontend` into `integration`, verify end-to-end, merge to `main`, and check off the task in `docs/tasks.md`.
+2. **Backend (Antigravity in `D:\my-personal-agent`):** Implement endpoint + business logic + `pytest` tests, commit locally, and write `docs/handoffs/backend/<TASK-ID>.md`.
+3. **Frontend (Codex in `D:\my-personal-agent`):** Read `docs/api-contract.yaml` and the backend handoff, implement UI + API client + `Vitest` tests, commit locally, and write `docs/handoffs/frontend/<TASK-ID>.md`.
+   *(All context-sharing checks—`CONSTRAINTS.md`, `docs/api-contract.yaml`, `docs/handoffs/`, and directory ownership—stay enforced so agents don't overwrite each other's work.)*
+4. **Verify & Close (You):** Test end-to-end locally in `D:\my-personal-agent`, merge your working branch into `main` (if using one), and check off the task in `docs/tasks.md`.
 
 ---
 
