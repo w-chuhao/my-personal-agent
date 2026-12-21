@@ -1,0 +1,24 @@
+:root { font-family: system-ui, sans-serif; color: #202e2a; background: #f7f7f1; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { min-height: 100vh; display: flex; flex-direction: column; max-width: 72rem; margin: auto; padding: 2rem; }
+header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d8dfd8; padding-bottom: 1.5rem; }
+.brand { font-family: Georgia, serif; font-size: 1.75rem; font-weight: bold; letter-spacing: -0.05em; }
+.label, .eyebrow { color: #526b5e; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.content { width: min(100%, 38rem); margin: 5rem auto; flex: 1; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: normal; letter-spacing: -0.04em; line-height: 1.05; margin: 1rem 0; }
+.intro { color: #53615b; line-height: 1.6; max-width: 32rem; margin-bottom: 2.5rem; }
+.field-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; }
+.field-heading label { font-weight: 700; }
+.field-heading span { color: #53615b; font-size: 0.8rem; }
+textarea { width: 100%; resize: vertical; border: 1px solid #aebdb1; border-radius: 0.5rem; padding: 1rem; font: inherit; line-height: 1.5; background: #fff; color: inherit; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid #bf8339; outline-offset: 3px; }
+button { margin-top: 1rem; padding: 0.9rem 1.2rem; border: 0; border-radius: 0.4rem; background: #285c48; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+button span { margin-left: 1rem; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.feedback { margin-top: 1.5rem; }
+.error { color: #a02f27; }
+.reply { margin-top: 2rem; border-left: 3px solid #83a88d; padding: 0.25rem 1.25rem; overflow-wrap: anywhere; }
+.reply p:last-child { line-height: 1.6; white-space: pre-wrap; }
+footer { border-top: 1px solid #d8dfd8; padding-top: 1.5rem; color: #53615b; font-size: 0.875rem; }
+@media (max-width: 480px) { .page { padding: 1.25rem; } .content { margin: 3rem auto; } button { width: 100%; } }
