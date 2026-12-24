@@ -39,6 +39,8 @@ Example: Adding a new feature (e.g., `POST /api/expenses`):
 
 ## 4. How to Prompt
 
+> **Prompt Rule:** Always include `Use the using-agent-skills skill first to select and apply the right skills for this task` in every Antigravity and Codex task prompt (and whenever generating prompts for future milestones).
+
 ### Session Startup
 Use the startup prompts in `docs/MULTI_AGENT_DEVELOPMENT_PLAN.md` (Section 6) when opening a fresh Antigravity or Codex session.
 

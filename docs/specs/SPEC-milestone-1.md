@@ -28,9 +28,10 @@ Build the Milestone 1 vertical slice of **Lumi**: a chat-first personal finance 
    - Shows a **category breakdown** chart (Recharts) for the selected month.
    - Shows a **month-over-month comparison** chart/summary across current and past months.
    - Lists **recent transactions** with **Edit** and **Delete** buttons so mistakes are easy to fix.
-4. **Telegram Account Linking:**
+4. **Telegram Account Linking & Privacy:**
    - Web dashboard generates a short-lived, single-use linking token.
    - Owner sends `/link <token>` to the Telegram bot; webhook validates `X-Telegram-Bot-Api-Secret-Token`, deduplicates by `update_id`, binds `telegram_chat_id` -> `uid` in `users/{uid}/integrations/telegram`, and invalidates the token.
+   - Any message from an unlinked `telegram_chat_id` (or non-matching `ALLOWED_TELEGRAM_USER_ID`, if configured) is rejected immediately without calling Gemini or writing to Firestore.
 
 ---
 
