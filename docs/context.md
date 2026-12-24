@@ -1,11 +1,12 @@
 # Lumi — Project Context
 
-Current Milestone: **Milestone 0.5 (Vercel Deploy Smoke Test)** — Milestone 0 (Dry Run) complete
+Current Milestone: **Milestone 1 (Finance Tracker MVP — Local Build)** — Milestone 0 complete; Milestone 0.5 deferred until deployment
 Runtime Budget: **$0/month** (Firebase Spark, Vercel Hobby, Cloudflare Workers Free, Telegram Bot API, Gemini Free Tier).
 
 ## Current State
 - Milestone 0 complete: `backend/` (FastAPI `/api/health` and `/api/dry-run/message`) and `frontend/` (React + TypeScript + Vite form) scaffolded, tested, and merged to `main`.
-- Next up: **M05-DEPLOY** (Vercel Hobby bundle size & cold-start smoke test).
+- Milestone 1 spec approved (`docs/specs/SPEC-milestone-1.md`) and `docs/api-contract.yaml` updated.
+- Next up: **M1-FB-01** / **M1-BE-01** (`feature/backend`) and **M1-FE-01** (`feature/frontend`).
 
 ## Active Ownership
 - `frontend/`: Codex (1 primary session)

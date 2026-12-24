@@ -4,7 +4,8 @@ A personal AI assistant accessible through a **React web application** and a **T
 
 ## Current Status
 
-- **Milestone 0 (Dry Run):** Planning, architecture specs, and quality constraints are in place. Application scaffolding (`frontend/`, `backend/`, `firebase/`, `cloudflare/`) is up next.
+- **Milestone 0 (Dry Run):** Completed (`backend/` FastAPI dry-run API, `frontend/` React+Vite form, and local end-to-end smoke test merged to `main`).
+- **Milestone 1 (Finance Tracker MVP):** Up next — building locally first (Milestone 0.5 Vercel deployment test deferred until ready to deploy).
 
 ## Tech Stack (V1)
 
