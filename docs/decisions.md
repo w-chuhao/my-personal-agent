@@ -23,3 +23,7 @@
 ## ADR-006: Two Separate Vercel Hobby Projects (Option B)
 - **Status:** Accepted
 - **Decision:** Deploy `frontend/` (Vite) and `backend/` (FastAPI) as two separate Vercel Hobby projects from the same repository for isolated builds. Configure explicit CORS origins in FastAPI and `VITE_API_BASE_URL` in the frontend.
+
+## ADR-007: Lean CI/CD & Separate Prod/Non-Prod Firebase Spark Projects
+- **Status:** Proposed
+- **Decision:** Use GitHub Actions on PRs to `main` for automated `CONSTRAINTS.md` checks, Vercel Preview/Production environments for CD, and separate $0 Firebase Spark projects (`lumi-dev` for local + Preview, `lumi-prod` for Production) so future feature development does not pollute live personal data. Connect Telegram webhook after backend deployment.
