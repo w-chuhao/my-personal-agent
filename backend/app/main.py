@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.auth import AuthenticatedOwner, get_current_owner
 from app.config import get_settings
-from app.routers import budgets, chat, transactions
+from app.routers import budgets, chat, telegram, transactions
 from app.schemas import (
     AuthMeResponse,
     DryRunMessageRequest,
@@ -27,6 +27,7 @@ app.add_middleware(
 app.include_router(transactions.router)
 app.include_router(budgets.router)
 app.include_router(chat.router)
+app.include_router(telegram.router)
 
 
 @app.get("/api/health", response_model=HealthResponse)

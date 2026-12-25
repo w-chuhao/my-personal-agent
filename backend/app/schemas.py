@@ -131,3 +131,48 @@ class ChatResponse(BaseModel):
     reply: str
     logged_transactions: list[Transaction]
     ai_fallback: bool
+
+
+class TelegramLinkTokenResponse(BaseModel):
+    """Response payload for generating a single-use Telegram link token."""
+
+    token: str
+    expires_at: str
+
+
+class TelegramUser(BaseModel):
+    """Subset of Telegram User object."""
+
+    id: int
+    username: str | None = None
+
+
+class TelegramChat(BaseModel):
+    """Subset of Telegram Chat object."""
+
+    id: int
+    type: str | None = None
+
+
+class TelegramMessage(BaseModel):
+    """Subset of Telegram Message object."""
+
+    message_id: int | None = None
+    chat: TelegramChat
+    from_user: TelegramUser | None = Field(default=None, alias="from")
+    text: str | None = None
+
+
+class TelegramUpdate(BaseModel):
+    """Subset of Telegram Bot API Update payload."""
+
+    update_id: int
+    message: TelegramMessage | None = None
+
+
+class TelegramWebhookResponse(BaseModel):
+    """Response payload returned by the Telegram webhook endpoint."""
+
+    ok: bool = True
+    status: str
+    reply: str | None = None

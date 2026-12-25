@@ -23,6 +23,11 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.5-flash-lite"
     telegram_webhook_secret: str | None = None
+    telegram_bot_token: str | None = None
+    allowed_telegram_user_id: int | None = None
+    telegram_link_token_ttl_seconds: int = 600
+    telegram_rate_limit_max_requests: int = 20
+    telegram_rate_limit_window_seconds: int = 60
 
     @field_validator("cors_origins", mode="before")
     @classmethod
