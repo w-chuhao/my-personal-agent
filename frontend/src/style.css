@@ -22,3 +22,24 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .reply p:last-child { line-height: 1.6; white-space: pre-wrap; }
 footer { border-top: 1px solid #d8dfd8; padding-top: 1.5rem; color: #53615b; font-size: 0.875rem; }
 @media (max-width: 480px) { .page { padding: 1.25rem; } .content { margin: 3rem auto; } button { width: 100%; } }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: start; }
+.intro-block { margin: 3rem 0; }
+.intro-block h1 { max-width: 13ch; }
+.card { background: white; border: 1px solid #d8dfd8; border-radius: 0.8rem; padding: 1.5rem; margin-bottom: 1.25rem; }
+h2, h3 { font-family: Georgia, serif; font-weight: normal; }
+h2 { font-size: 1.75rem; }
+label { display: block; font-weight: 700; margin: 1rem 0 .5rem; }
+input, select { font: inherit; color: inherit; border: 1px solid #aebdb1; border-radius: .4rem; padding: .75rem; max-width: 100%; }
+input:focus-visible, select:focus-visible { outline: 3px solid #bf8339; outline-offset: 3px; }
+.total { font: 2.5rem Georgia, serif; margin: .5rem 0; }
+progress { width: 100%; accent-color: #39775c; }
+.chart { width: 100%; height: 220px; font-size: .75rem; }
+.transactions ul { padding: 0; list-style: none; }
+.transactions li { border-top: 1px solid #d8dfd8; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+.transactions li p { color: #53615b; font-size: .85rem; }
+.transaction-actions { text-align: right; }
+.secondary { background: #edf3ed; color: #285c48; padding: .5rem .7rem; }
+.edit-form { width: 100%; }
+.edit-form input, .edit-form select { display: block; width: 100%; margin-top: .4rem; }
+footer { margin-top: 3rem; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
