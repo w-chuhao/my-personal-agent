@@ -17,3 +17,10 @@ class DryRunMessageResponse(BaseModel):
     """Response payload for the mocked dry-run message endpoint."""
 
     reply: str
+
+
+class AuthMeResponse(BaseModel):
+    """Response payload for the authenticated owner smoke endpoint."""
+
+    uid: str
+    email: str
