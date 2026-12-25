@@ -34,6 +34,33 @@ class TokenVerifier(Protocol):
         ...
 
 
+def ensure_firebase_app(settings: Settings) -> firebase_admin.App:
+    """Return the initialized Firebase Admin app, initializing from settings if needed."""
+    try:
+        return firebase_admin.get_app()
+    except ValueError:
+        pass
+
+    try:
+        raw_json = (settings.firebase_service_account_json or "").strip()
+        creds_path = (settings.google_application_credentials or "").strip()
+
+        if raw_json:
+            service_account_info: object = json.loads(raw_json)
+            if not isinstance(service_account_info, dict):
+                raise TokenVerificationError("Invalid Firebase service account configuration")
+            cred = credentials.Certificate(service_account_info)
+            return firebase_admin.initialize_app(cred)
+        if creds_path:
+            cred = credentials.Certificate(creds_path)
+            return firebase_admin.initialize_app(cred)
+        return firebase_admin.initialize_app()
+    except TokenVerificationError:
+        raise
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        raise TokenVerificationError("Firebase Admin initialization failed") from exc
+
+
 class FirebaseAdminTokenVerifier:
     """Firebase Admin SDK implementation of TokenVerifier."""
 
@@ -42,35 +69,8 @@ class FirebaseAdminTokenVerifier:
         self._app: firebase_admin.App | None = None
 
     def _get_or_init_app(self) -> firebase_admin.App:
-        if self._app is not None:
-            return self._app
-
-        try:
-            self._app = firebase_admin.get_app()
-            return self._app
-        except ValueError:
-            pass
-
-        try:
-            raw_json = (self._settings.firebase_service_account_json or "").strip()
-            creds_path = (self._settings.google_application_credentials or "").strip()
-
-            if raw_json:
-                service_account_info: object = json.loads(raw_json)
-                if not isinstance(service_account_info, dict):
-                    raise TokenVerificationError("Invalid Firebase service account configuration")
-                cred = credentials.Certificate(service_account_info)
-                self._app = firebase_admin.initialize_app(cred)
-            elif creds_path:
-                cred = credentials.Certificate(creds_path)
-                self._app = firebase_admin.initialize_app(cred)
-            else:
-                self._app = firebase_admin.initialize_app()
-        except TokenVerificationError:
-            raise
-        except (json.JSONDecodeError, OSError, ValueError) as exc:
-            raise TokenVerificationError("Firebase Admin initialization failed") from exc
-
+        if self._app is None:
+            self._app = ensure_firebase_app(self._settings)
         return self._app
 
     def verify_id_token(self, id_token: str) -> dict[str, object]:

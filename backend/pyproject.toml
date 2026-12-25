@@ -6,6 +6,7 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0,<1.0.0",
     "firebase-admin>=6.5.0,<8.0.0",
+    "google-genai>=1.0.0,<2.0.0",
     "pydantic>=2.0.0,<3.0.0",
     "pydantic-settings>=2.0.0,<3.0.0",
     "uvicorn>=0.30.0,<1.0.0",
@@ -36,5 +37,5 @@ strict = true
 warn_unused_configs = true
 
 [[tool.mypy.overrides]]
-module = ["firebase_admin", "firebase_admin.*"]
+module = ["firebase_admin", "firebase_admin.*", "google.cloud", "google.cloud.*"]
 ignore_missing_imports = true

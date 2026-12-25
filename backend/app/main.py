@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.auth import AuthenticatedOwner, get_current_owner
 from app.config import get_settings
+from app.routers import budgets, chat, transactions
 from app.schemas import (
     AuthMeResponse,
     DryRunMessageRequest,
@@ -14,7 +15,7 @@ from app.schemas import (
 
 settings = get_settings()
 
-app = FastAPI(title="Lumi API", version="0.1.0")
+app = FastAPI(title="Lumi API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,6 +23,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(transactions.router)
+app.include_router(budgets.router)
+app.include_router(chat.router)
 
 
 @app.get("/api/health", response_model=HealthResponse)

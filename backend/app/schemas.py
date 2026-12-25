@@ -1,4 +1,19 @@
+from datetime import datetime
+from typing import Literal
+
 from pydantic import BaseModel, Field
+
+Category = Literal["Food", "Transport", "Shopping", "Bills", "Entertainment", "Other"]
+TransactionSource = Literal["web_chat", "web_manual", "telegram"]
+CATEGORIES: tuple[Category, ...] = (
+    "Food",
+    "Transport",
+    "Shopping",
+    "Bills",
+    "Entertainment",
+    "Other",
+)
+MONTH_PATTERN = r"^\d{4}-\d{2}$"
 
 
 class HealthResponse(BaseModel):
@@ -24,3 +39,95 @@ class AuthMeResponse(BaseModel):
 
     uid: str
     email: str
+
+
+class Transaction(BaseModel):
+    """Persisted expense transaction."""
+
+    id: str
+    amount_cents: int = Field(..., ge=1)
+    currency: str = "SGD"
+    category: Category
+    description: str = Field(..., min_length=1, max_length=200)
+    occurred_at: str
+    source: TransactionSource
+
+
+class TransactionCreate(BaseModel):
+    """Request payload for creating a transaction."""
+
+    amount_cents: int = Field(..., ge=1)
+    currency: str = "SGD"
+    category: Category
+    description: str = Field(..., min_length=1, max_length=200)
+    occurred_at: datetime | None = None
+
+
+class TransactionUpdate(BaseModel):
+    """Request payload for partially updating a transaction."""
+
+    amount_cents: int | None = Field(default=None, ge=1)
+    category: Category | None = None
+    description: str | None = Field(default=None, min_length=1, max_length=200)
+    occurred_at: datetime | None = None
+
+
+class TransactionListResponse(BaseModel):
+    """Response payload for listing transactions."""
+
+    transactions: list[Transaction]
+
+
+class Budget(BaseModel):
+    """Overall monthly budget."""
+
+    month: str = Field(..., pattern=MONTH_PATTERN)
+    budget_cents: int = Field(..., ge=0)
+    currency: str = "SGD"
+
+
+class BudgetUpdateRequest(BaseModel):
+    """Request payload for setting or updating a monthly budget."""
+
+    budget_cents: int = Field(..., ge=0)
+
+
+class CategoryTotal(BaseModel):
+    """Aggregated spending total for a single category."""
+
+    category: Category
+    total_cents: int = Field(..., ge=0)
+
+
+class MonthlyHistoryPoint(BaseModel):
+    """Monthly spending and budget point for month-over-month comparison."""
+
+    month: str = Field(..., pattern=MONTH_PATTERN)
+    total_cents: int = Field(..., ge=0)
+    budget_cents: int | None = None
+
+
+class FinanceSummary(BaseModel):
+    """Aggregated monthly spending, budget progress, and MoM history."""
+
+    month: str = Field(..., pattern=MONTH_PATTERN)
+    currency: str = "SGD"
+    total_cents: int = Field(..., ge=0)
+    budget_cents: int | None = None
+    remaining_cents: int | None = None
+    by_category: list[CategoryTotal]
+    monthly_history: list[MonthlyHistoryPoint]
+
+
+class ChatRequest(BaseModel):
+    """Request payload for natural-language finance chat."""
+
+    message: str = Field(..., min_length=1, max_length=1000)
+
+
+class ChatResponse(BaseModel):
+    """Response payload for natural-language finance chat."""
+
+    reply: str
+    logged_transactions: list[Transaction]
+    ai_fallback: bool
