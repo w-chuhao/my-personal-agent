@@ -1,0 +1,103 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAllowedOwner() {
+      // Fail-closed owner allowlist check:
+      // Either grant custom claim `owner: true` via Firebase Admin SDK,
+      // or replace the placeholder email with ALLOWED_OWNER_EMAIL before deploying.
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.get('owner', false) == true
+          || request.auth.token.email == 'REPLACE_WITH_ALLOWED_OWNER_EMAIL'
+        );
+    }
+
+    function isOwnerAndAllowed(uid) {
+      return isOwner(uid) && isAllowedOwner();
+    }
+
+    function isValidCategory(category) {
+      return category in [
+        'Food',
+        'Transport',
+        'Shopping',
+        'Bills',
+        'Entertainment',
+        'Other'
+      ];
+    }
+
+    function isValidSource(source) {
+      return source in ['web_chat', 'web_manual', 'telegram'];
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+          'amount_cents',
+          'currency',
+          'category',
+          'description',
+          'occurred_at',
+          'source'
+        ])
+        && data.amount_cents is int
+        && data.amount_cents >= 1
+        && data.currency is string
+        && data.currency.size() >= 1
+        && data.currency.size() <= 10
+        && isValidCategory(data.category)
+        && data.description is string
+        && data.description.size() >= 1
+        && data.description.size() <= 200
+        && data.occurred_at is string
+        && isValidSource(data.source);
+    }
+
+    function isValidBudget(data) {
+      return data.keys().hasAll(['budget_cents', 'currency'])
+        && data.budget_cents is int
+        && data.budget_cents >= 0
+        && data.currency is string
+        && data.currency.size() >= 1
+        && data.currency.size() <= 10;
+    }
+
+    match /users/{uid} {
+      // Deny direct reads/writes on the root user document by default.
+      allow read, write: if false;
+
+      match /transactions/{transactionId} {
+        allow read, delete: if isOwnerAndAllowed(uid);
+        allow create, update: if isOwnerAndAllowed(uid)
+          && isValidTransaction(request.resource.data);
+      }
+
+      match /budgets/{month} {
+        allow read, delete: if isOwnerAndAllowed(uid)
+          && month.matches('^\\d{4}-\\d{2}$');
+        allow create, update: if isOwnerAndAllowed(uid)
+          && month.matches('^\\d{4}-\\d{2}$')
+          && isValidBudget(request.resource.data);
+      }
+
+      match /integrations/telegram {
+        allow read, write: if isOwnerAndAllowed(uid);
+      }
+    }
+
+    // Catch-all deny for all other paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

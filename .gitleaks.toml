@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Local environment files are ignored by Git and contain runtime configuration."
+paths = [
+  '''^backend/\.env$''',
+  '''^frontend/\.env\.local$''',
+]

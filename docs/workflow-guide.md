@@ -39,6 +39,10 @@ Example: Adding a new feature (e.g., `POST /api/expenses`):
 
 ## 4. How to Prompt
 
+> **Prompt Rule:** Always include `Use the using-agent-skills skill first to select and apply the right skills for this task` in every Antigravity and Codex task prompt (and whenever generating prompts for future milestones).
+
+> **Skill report:** When generating a task prompt, also instruct the executing agent to end its final response with the names of the skills it actually selected and used and a brief reason for each. When presenting generated prompts to the Project Owner, include a short report at the end naming the skills actually used to generate them and why. Do not present suggested skills as already used.
+
 ### Session Startup
 Use the startup prompts in `docs/MULTI_AGENT_DEVELOPMENT_PLAN.md` (Section 6) when opening a fresh Antigravity or Codex session.
 
@@ -48,6 +52,7 @@ Task <TASK-ID>: Implement <endpoint/feature> per docs/api-contract.yaml and docs
 (<key constraints, e.g., verify Firebase ID token, integer cents, UTC timestamps>).
 Use test-driven-development: write pytest unit tests first (mocking Gemini/Firestore), then implement.
 Run pytest, commit to feature/backend, and write docs/handoffs/backend/<TASK-ID>.md.
+At the end of your final response, list the skills you selected and used and briefly explain why you used each one.
 ```
 
 ### Function / Feature Change Template (Codex — Frontend)
@@ -55,6 +60,7 @@ Run pytest, commit to feature/backend, and write docs/handoffs/backend/<TASK-ID>
 Task <TASK-ID>: Build <component/page> in frontend/ matching <endpoint> in docs/api-contract.yaml
 (<key constraints, e.g., format S$, send integer cents, attach Firebase ID token>).
 Run Vitest tests, commit to feature/frontend, and write docs/handoffs/frontend/<TASK-ID>.md.
+At the end of your final response, list the skills you selected and used and briefly explain why you used each one.
 ```
 
 ---
