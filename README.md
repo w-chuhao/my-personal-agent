@@ -5,7 +5,9 @@ A personal AI assistant accessible through a **React web application** and a **T
 ## Current Status
 
 - **Milestone 0 (Dry Run):** Completed (`backend/` FastAPI dry-run API, `frontend/` React+Vite form, and local end-to-end smoke test merged to `main`).
-- **Milestone 1 (Finance Tracker MVP):** Up next — building locally first (Milestone 0.5 Vercel deployment test deferred until ready to deploy).
+- **Milestone 0.5 (Vercel Deploy):** Completed (`lumi-frontend` + `lumi-backend` deployed on Vercel Hobby; `firebase-admin` + `google-genai` verified within Hobby limits).
+- **Milestone 1 (Finance Tracker MVP):** Completed and live (Firebase Auth + Firestore, FastAPI finance/chat APIs, React dashboard, and Telegram bot webhook linked and verified end-to-end).
+- **Milestone 2 (Daily Start-of-Day Reminders):** Up next (`M2-FB-01`, `M2-BE-01`, `M2-CF-01`).
 
 ## Tech Stack (V1)
 

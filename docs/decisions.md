@@ -13,8 +13,9 @@
 - **Decision:** Run 1 Codex session for `frontend/` and 1 Antigravity planner/executor pair for `backend/`, `firebase/`, and `cloudflare/`, coordinated via `docs/api-contract.yaml` and `docs/handoffs/`.
 
 ## ADR-004: Lightweight Firebase Fallback for Vercel Python
-- **Status:** Accepted
+- **Status:** Accepted (Validated 2026-12-26)
 - **Decision:** Validate `firebase-admin` + `google-genai` on Vercel Hobby in Milestone 0.5. If `grpcio` / `firebase-admin` hits serverless bundle-size or cold-start limits, use `google-auth` / `PyJWT` for ID token verification and the Firestore REST API instead.
+- **Outcome:** Deployed `backend/` (`firebase-admin` + `google-genai`) to Vercel Hobby (`lumi-backend-peach.vercel.app`) cleanly within Hobby bundle-size and latency limits; no REST fallback needed.
 
 ## ADR-005: Daily Start-of-Day Reminder Cron
 - **Status:** Accepted
