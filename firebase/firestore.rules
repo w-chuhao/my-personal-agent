@@ -18,10 +18,10 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && (
           request.auth.token.get('owner', false) == true
-          || request.auth.token.email == 'REPLACE_WITH_ALLOWED_OWNER_EMAIL'
+          || request.auth.token.email == 'wangchuhao36@gmail.com'
         );
     }
-
+  
     function isOwnerAndAllowed(uid) {
       return isOwner(uid) && isAllowedOwner();
     }
