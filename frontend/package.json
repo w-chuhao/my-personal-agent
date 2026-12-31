@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "firebase": "^11.10.0",
+    "firebase": "^13.5.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^3.11.3"
