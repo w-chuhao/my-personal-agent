@@ -1,0 +1,41 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Service to roll back'
+        required: true
+        type: choice
+        options:
+          - frontend
+          - backend
+      deployment:
+        description: 'Previous Vercel deployment URL or ID to roll back to'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    name: Rollback ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Rollback Vercel deployment
+        env:
+          TARGET: ${{ inputs.target }}
+          DEPLOYMENT: ${{ inputs.deployment }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_FRONTEND_PROJECT_ID: ${{ secrets.VERCEL_FRONTEND_PROJECT_ID }}
+          VERCEL_BACKEND_PROJECT_ID: ${{ secrets.VERCEL_BACKEND_PROJECT_ID }}
+        run: |
+          if [ "$TARGET" = "frontend" ]; then
+            export VERCEL_PROJECT_ID="$VERCEL_FRONTEND_PROJECT_ID"
+          else
+            export VERCEL_PROJECT_ID="$VERCEL_BACKEND_PROJECT_ID"
+          fi
+          npx --yes vercel rollback "$DEPLOYMENT" --token="$VERCEL_TOKEN" --yes
