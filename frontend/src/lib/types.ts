@@ -1,4 +1,4 @@
-export const categories = ['Food', 'Transport', 'Shopping', 'Bills', 'Entertainment', 'Other'] as const
+export const categories = ['Food', 'Groceries', 'Transport', 'Shopping', 'Bills', 'Entertainment', 'Other'] as const
 export type Category = typeof categories[number]
 export interface Transaction {
   id: string
@@ -16,6 +16,7 @@ export interface FinanceSummary {
   budget_cents?: number | null
   remaining_cents?: number | null
   by_category: { category: Category; total_cents: number }[]
+  available_months?: string[]
   monthly_history: { month: string; total_cents: number; budget_cents?: number | null }[]
 }
 export interface ChatResponse {

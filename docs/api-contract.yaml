@@ -15,7 +15,7 @@ components:
   schemas:
     Category:
       type: string
-      enum: [Food, Transport, Shopping, Bills, Entertainment, Other]
+      enum: [Food, Groceries, Transport, Shopping, Bills, Entertainment, Other]
 
     Transaction:
       type: object
@@ -126,7 +126,7 @@ components:
 
     FinanceSummary:
       type: object
-      required: [month, currency, total_cents, by_category, monthly_history]
+      required: [month, currency, total_cents, by_category, monthly_history, available_months]
       properties:
         month:
           type: string
@@ -152,6 +152,12 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/MonthlyHistoryPoint"
+        available_months:
+          type: array
+          items:
+            type: string
+            pattern: "^\\d{4}-\\d{2}$"
+          example: ["2026-11", "2026-12"]
 
     ChatRequest:
       type: object

@@ -17,9 +17,14 @@ from app.schemas import (
     TransactionSource,
     TransactionUpdate,
 )
-from app.services.finance_service import to_utc_iso
+from app.services.finance_service import current_singapore_month, to_utc_iso
 from app.services.firestore_service import get_finance_store
-from app.services.gemini_service import GeminiChatService, get_chat_service, strip_pii
+from app.services.gemini_service import (
+    SYSTEM_INSTRUCTION,
+    GeminiChatService,
+    get_chat_service,
+    strip_pii,
+)
 
 
 class FakeFinanceStore:
@@ -285,3 +290,67 @@ def test_gemini_chat_429_returns_graceful_fallback() -> None:
     assert data["ai_fallback"] is True
     assert data["logged_transactions"] == []
     assert "rate limits" in data["reply"].lower()
+
+
+def test_past_month_groceries_transaction_rolls_up_into_summary_and_available_months() -> None:
+    store = FakeFinanceStore()
+    _override_owner_and_store(store)
+
+    created = client.post(
+        "/api/transactions",
+        json={
+            "amount_cents": 4250,
+            "category": "Groceries",
+            "description": "Cold Storage receipt",
+            "occurred_at": "2026-10-15T10:00:00Z",
+        },
+    )
+    assert created.status_code == 201
+    assert created.json()["category"] == "Groceries"
+    assert created.json()["occurred_at"] == "2026-10-15T10:00:00Z"
+
+    summary_resp = client.get("/api/summary?month=2026-10")
+    assert summary_resp.status_code == 200
+    body = summary_resp.json()
+    assert body["month"] == "2026-10"
+    assert body["total_cents"] == 4250
+    by_cat = {item["category"]: item["total_cents"] for item in body["by_category"]}
+    assert by_cat["Groceries"] == 4250
+    assert body["available_months"] == sorted({"2026-10", current_singapore_month()})
+
+
+def test_gemini_chat_recognizes_groceries_category() -> None:
+    store = FakeFinanceStore()
+    _override_owner_and_store(store)
+
+    assert "Groceries" in SYSTEM_INSTRUCTION
+
+    def fake_generate_content(
+        *,
+        model: str,
+        contents: str,
+        config: types.GenerateContentConfig,
+    ) -> SimpleNamespace:
+        assert config.tools is not None
+        log_expense_fn = config.tools[0]
+        assert callable(log_expense_fn)
+        assert log_expense_fn.__doc__ is not None
+        assert "Groceries" in log_expense_fn.__doc__
+        log_expense_fn(3120, "Groceries", "FairPrice groceries")
+        return SimpleNamespace(text="Logged S$31.20 under Groceries.")
+
+    mock_client = MagicMock()
+    mock_client.models.generate_content.side_effect = fake_generate_content
+
+    service = GeminiChatService(
+        store=store,
+        settings=Settings(gemini_api_key="test-key", gemini_model="gemini-3.5-flash-lite"),
+        client=mock_client,
+    )
+    app.dependency_overrides[get_chat_service] = lambda: service
+
+    response = client.post("/api/chat/message", json={"message": "bought groceries $31.20"})
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["logged_transactions"]) == 1
+    assert data["logged_transactions"][0]["category"] == "Groceries"

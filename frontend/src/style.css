@@ -55,3 +55,6 @@ footer { margin-top: 3rem; }
 .account-sign-out { width: 100%; margin-top: 1rem; padding: .65rem .75rem; background: #edf3ed; color: #285c48; text-align: left; }
 .account-sign-out:hover { background: #dce9df; }
 @media (max-width: 480px) { .account-bar { padding: 1rem 1.25rem 0; } .account-trigger { width: 2.75rem; } }
+.month-navigation { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.month-navigation label { margin: 0; }
+.month-navigation button { width: auto; margin: 0; }
