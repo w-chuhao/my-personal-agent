@@ -21,12 +21,39 @@ describe('auth session', () => {
     expect(firebase.signIn).toHaveBeenCalled()
     act(() => update({ displayName: 'Owner' }))
     expect(screen.getByText('Private content')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Account' }))
     await user.click(screen.getByRole('button', { name: /sign out/i }))
     expect(firebase.signOut).toHaveBeenCalled()
     act(() => update(null))
     expect(screen.queryByText('Private content')).not.toBeInTheDocument()
     view.unmount()
     expect(unsubscribe).toHaveBeenCalled()
+  })
+
+  it('shows account details and dismisses the profile panel', async () => {
+    firebase.subscribe.mockImplementation((callback) => { callback({ displayName: 'Wang Chuhao', email: 'wang@example.com', photoURL: null }); return () => undefined })
+    const user = userEvent.setup()
+    render(<AuthGate><p>Private content</p></AuthGate>)
+    const account = screen.getByRole('button', { name: 'Account' })
+    expect(account).toHaveTextContent('WC')
+    await user.click(account)
+    expect(account).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('Wang Chuhao')).toBeInTheDocument()
+    expect(screen.getByText('wang@example.com')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(account).toHaveFocus()
+    expect(screen.queryByRole('button', { name: /sign out/i })).not.toBeInTheDocument()
+    await user.click(account)
+    await user.click(screen.getByText('Private content'))
+    expect(account).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('falls back to initials when the profile photo fails', async () => {
+    firebase.subscribe.mockImplementation((callback) => { callback({ displayName: 'Owner', photoURL: 'https://example.com/photo.jpg' }); return () => undefined })
+    render(<AuthGate><p>Private content</p></AuthGate>)
+    const photo = screen.getByRole('button', { name: 'Account' }).querySelector('img')!
+    act(() => photo.dispatchEvent(new Event('error')))
+    expect(screen.getByRole('button', { name: 'Account' })).toHaveTextContent('O')
   })
 
   it('shows a sign-in error', async () => {
