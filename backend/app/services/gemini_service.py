@@ -37,7 +37,7 @@ SYSTEM_INSTRUCTION = (
     "When the user describes an expense, call log_expense immediately without asking for "
     "confirmation. "
     "When the user asks to set or update their monthly budget, call set_monthly_budget. "
-    "Valid categories are: Food, Transport, Shopping, Bills, Entertainment, Other. "
+    "Valid categories are: Food, Groceries, Transport, Shopping, Bills, Entertainment, Other. "
     "After logging an expense, reply concisely with what was logged and the current monthly "
     "spending vs budget."
 )
@@ -117,7 +117,7 @@ class GeminiChatService:
 
             Args:
                 amount_cents: Positive expense amount in integer cents (e.g. 1250 for S$12.50).
-                category: One of Food, Transport, Shopping, Bills, Entertainment, Other.
+                category: One of Food, Groceries, Transport, Shopping, Bills, Entertainment, Other.
                 description: Short merchant or expense note (1-200 chars).
             """
             if amount_cents < 1:

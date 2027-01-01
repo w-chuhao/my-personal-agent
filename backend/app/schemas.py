@@ -3,10 +3,19 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Category = Literal["Food", "Transport", "Shopping", "Bills", "Entertainment", "Other"]
+Category = Literal[
+    "Food",
+    "Groceries",
+    "Transport",
+    "Shopping",
+    "Bills",
+    "Entertainment",
+    "Other",
+]
 TransactionSource = Literal["web_chat", "web_manual", "telegram"]
 CATEGORIES: tuple[Category, ...] = (
     "Food",
+    "Groceries",
     "Transport",
     "Shopping",
     "Bills",
@@ -117,6 +126,7 @@ class FinanceSummary(BaseModel):
     remaining_cents: int | None = None
     by_category: list[CategoryTotal]
     monthly_history: list[MonthlyHistoryPoint]
+    available_months: list[str]
 
 
 class ChatRequest(BaseModel):

@@ -1,7 +1,8 @@
-from app.schemas import Budget, Transaction
+from app.schemas import CATEGORIES, Budget, Transaction
 from app.services.finance_service import (
     build_finance_summary,
     calculate_category_breakdown,
+    current_singapore_month,
     filter_transactions_for_month,
     get_singapore_month,
     recent_months,
@@ -106,3 +107,38 @@ def test_category_breakdown_and_summary_integer_cents_math() -> None:
         ("2026-11", 5000, 10000),
         ("2026-12", 3440, 3000),
     ]
+
+
+def test_groceries_category_and_available_months_in_summary() -> None:
+    assert "Groceries" in CATEGORIES
+    txs = [
+        Transaction(
+            id="g1",
+            amount_cents=4250,
+            category="Groceries",
+            description="NTUC FairPrice",
+            occurred_at="2026-10-12T05:00:00Z",
+            source="web_manual",
+        ),
+        Transaction(
+            id="g2",
+            amount_cents=1500,
+            category="Food",
+            description="Hawker dinner",
+            occurred_at="2026-12-01T11:00:00Z",
+            source="web_chat",
+        ),
+    ]
+
+    summary = build_finance_summary(txs, {}, month="2026-10", history_months=2)
+    by_cat = {item.category: item.total_cents for item in summary.by_category}
+    assert by_cat["Groceries"] == 4250
+    assert by_cat["Food"] == 0
+
+    expected_months = sorted({"2026-10", "2026-12", current_singapore_month()})
+    assert summary.available_months == expected_months
+
+
+def test_available_months_includes_current_month_when_no_transactions() -> None:
+    summary = build_finance_summary([], {}, month=current_singapore_month(), history_months=1)
+    assert summary.available_months == [current_singapore_month()]

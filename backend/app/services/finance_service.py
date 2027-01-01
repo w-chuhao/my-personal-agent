@@ -115,6 +115,8 @@ def build_finance_summary(
         for hist_month in recent_months(month, history_months)
     ]
 
+    available_months = sorted({*monthly_totals.keys(), current_singapore_month()})
+
     return FinanceSummary(
         month=month,
         currency="SGD",
@@ -123,4 +125,5 @@ def build_finance_summary(
         remaining_cents=remaining_cents,
         by_category=calculate_category_breakdown(month_txs),
         monthly_history=history,
+        available_months=available_months,
     )
