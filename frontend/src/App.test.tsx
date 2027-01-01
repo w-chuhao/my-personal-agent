@@ -13,6 +13,23 @@ const summary = { month: '2026-12', currency: 'SGD', total_cents: 1250, budget_c
 beforeEach(() => request.mockReset())
 
 describe('message form', () => {
+  it('suggests backdated expenses and monthly spending questions', () => {
+    render(<ChatPanel onLogged={vi.fn()} />)
+    expect(screen.getByText(/spent \$12\.50 on lunch yesterday/i)).toBeInTheDocument()
+    expect(screen.getByText(/how much did I spend this month\?/i)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText(/expense or.*spending/i)).toBeInTheDocument()
+  })
+  it('shows the Singapore date for each logged transaction', async () => {
+    request.mockResolvedValueOnce({ reply: 'Logged', logged_transactions: [
+      { ...transaction, occurred_at: '2026-12-23T16:30:00Z' },
+      { ...transaction, id: 'b', description: 'Dinner', occurred_at: '2026-12-24T16:30:00Z' },
+    ], ai_fallback: false })
+    const user = userEvent.setup(); render(<ChatPanel onLogged={vi.fn()} />)
+    await user.type(screen.getByLabelText('Your message'), 'Lunch yesterday')
+    await user.click(screen.getByRole('button', { name: /send message/i }))
+    expect(await screen.findByText(/Logged S\$12\.50 · Lunch · 24 Dec 2026, 12:30 am/i)).toBeInTheDocument()
+    expect(screen.getByText(/Logged S\$12\.50 · Dinner · 25 Dec 2026, 12:30 am/i)).toBeInTheDocument()
+  })
   it('shows loading and the reply after a successful submission', async () => {
     let finish!: (value: unknown) => void
     request.mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
